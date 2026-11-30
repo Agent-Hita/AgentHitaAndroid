@@ -38,6 +38,12 @@ jobs:
           cache: gradle
 
       - name: Run unit tests
+        # The keyboards' word lists live in the private ModelHints repo, which this
+        # CI doesn't check out; the SDK refuses to build without them unless the
+        # empty stand-in is allowed. The main app's unit tests don't depend on them.
+        # Release builds are made locally with ModelHints present.
+        env:
+          AGENTHITA_ALLOW_WORDLIST_STUB: "true"
         run: ./gradlew testDebugUnitTest --no-daemon
 
       - name: Upload test results
